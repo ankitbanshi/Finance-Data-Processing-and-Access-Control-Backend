@@ -12,7 +12,6 @@ Built with Node.js, Express, SQLite, JWT, and Zod.
 - Auth: JWT
 - Validation: Zod
 - Testing: Postman (manual API testing)
-- API docs: Swagger UI
 
 ## Features
 
@@ -61,7 +60,6 @@ src/
   utils/
 migrations/
 seeds/
-tests/
 database/
 ```
 
@@ -106,8 +104,8 @@ database/
 ### 7. Documentation
 
 - README includes setup, environment variables, migration, seed, scripts, and endpoint overview.
-- Role permissions and testing instructions are documented.
-- Postman collection usage and deployment checklist are included.
+- Role permissions and manual verification instructions are documented.
+- Postman collection usage is included.
 
 ### 8. Additional Thoughtfulness
 
@@ -200,10 +198,6 @@ Filters:
 - `GET /api/dashboard/insights`
 - `GET /api/dashboard/recent`
 
-### Docs
-
-- `GET /api-docs`
-
 ## Postman Collection
 
 - Collection file: `postman/Finflow.postman_collection.json`
@@ -241,7 +235,7 @@ Error:
 }
 ```
 
-## Testing
+## Manual Verification
 
 Testing is currently done manually using Postman.
 
