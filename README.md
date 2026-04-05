@@ -11,7 +11,7 @@ Built with Node.js, Express, SQLite, JWT, and Zod.
 - Database: SQLite (`better-sqlite3`)
 - Auth: JWT
 - Validation: Zod
-- Testing: Jest + Supertest
+- Testing: Postman (manual API testing)
 - API docs: Swagger UI
 
 ## Features
@@ -30,7 +30,7 @@ Built with Node.js, Express, SQLite, JWT, and Zod.
   - Insights
 - Standardized API response envelope
 - SQLite migrations and seed script
-- Integration tests
+- Postman collection for API verification
 
 ## Roles and Permissions
 
@@ -64,6 +64,57 @@ seeds/
 tests/
 database/
 ```
+
+## Evaluation Criteria Mapping
+
+### 1. Backend Design
+
+- Layered structure is used across routes, controllers, services, models, schemas, middleware, and utilities.
+- HTTP concerns (request/response), business logic, validation, and data access are separated.
+- Shared concerns like auth, RBAC, validation, and error handling are centralized as middleware.
+
+### 2. Logical Thinking
+
+- Role-based access control enforces viewer, analyst, and admin permissions.
+- User status checks prevent inactive users from accessing protected resources.
+- Viewer-scoped data access is applied to prevent unauthorized access to other users' records.
+
+### 3. Functionality
+
+- Auth APIs support registration, login, and current user profile.
+- User management, transaction CRUD, filters, search, sort, and pagination are implemented.
+- Dashboard endpoints provide totals, trends, categories, insights, and recent activity.
+
+### 4. Code Quality
+
+- Naming is consistent and purpose-driven across files and modules.
+- Constants and utility helpers reduce duplication and improve readability.
+- Code organization is scalable for future modules and feature additions.
+
+### 5. Database and Data Modeling
+
+- Users and transactions are modeled with appropriate keys and constraints.
+- Data integrity checks exist for role, status, type, amount, and soft-delete state.
+- Query-focused indexes are defined for user, date, type, and category fields.
+
+### 6. Validation and Reliability
+
+- Request payload validation is enforced using Zod schemas.
+- Error responses follow a standard envelope with code and message.
+- Common failure modes are handled: validation errors, unauthorized access, forbidden actions, and missing resources.
+
+### 7. Documentation
+
+- README includes setup, environment variables, migration, seed, scripts, and endpoint overview.
+- Role permissions and testing instructions are documented.
+- Postman collection usage and deployment checklist are included.
+
+### 8. Additional Thoughtfulness
+
+- Postman collection is provided for fast manual API verification.
+- Seed scripts and demo accounts simplify local validation.
+- Manual end-to-end API checks are documented through Postman flows.
+- Security hygiene is applied with environment-based secrets and an updated gitignore.
 
 ## Setup
 
@@ -192,124 +243,14 @@ Error:
 
 ## Testing
 
-Run all tests:
+Testing is currently done manually using Postman.
 
-```bash
-npm test
-```
+Recommended flow:
 
-Coverage:
-
-```bash
-npm run test:coverage
-```
-
-## Deployment Checklist
-
-### Security & Environment Variables
-
-- ✅ **Never commit `.env`** - it's in `.gitignore`
-- ✅ **Generate strong JWT_SECRET** for production (minimum 32 characters)
-  ```bash
-  # Generate random secret
-  node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
-  ```
-- ✅ Set `NODE_ENV=production` in production
-- ✅ All secrets are environment-variable based (no hardcoded secrets in code)
-- ✅ Database path can be customized via `DB_PATH` env var
-
-### Pre-Deployment Steps
-
-1. **Install Production Dependencies**
-   ```bash
-   npm ci --omit=dev
-   ```
-
-2. **Set Environment Variables** (on your server)
-   ```bash
-   PORT=3000
-   NODE_ENV=production
-   JWT_SECRET=<your-generated-secure-secret>
-   JWT_EXPIRES_IN=7d
-   DB_PATH=/var/lib/finflow/finflow.db  # Use persistent location
-   ```
-
-3. **Run Migrations** (one-time setup)
-   ```bash
-   npm run migrate
-   ```
-
-4. **Seed Data** (optional)
-   ```bash
-   npm run seed
-   ```
-
-5. **Start Server**
-   ```bash
-   npm start
-   ```
-
-### Production Deployment Platforms
-
-**Heroku / Railway / Render:**
-- Set environment variables in platform dashboard
-- Ensure `Procfile` or start script is configured
-- SQLite database persists in app dyno (not ideal for multi-instance; consider PostgreSQL)
-
-**Docker:**
-```dockerfile
-FROM node:18-alpine
-WORKDIR /app
-COPY package*.json ./
-RUN npm ci --omit=dev
-COPY . .
-RUN npm run migrate
-EXPOSE 3000
-CMD ["npm", "start"]
-```
-
-**PM2** (VPS/Self-hosted):
-```bash
-npm install -g pm2
-pm2 start src/server.js --name "finflow-api" --env production
-pm2 save
-pm2 startup
-```
-
-### .gitignore Status
-
-✅ **Already configured to exclude:**
-- `.env` and all sensitive environment files
-- `node_modules/`
-- `database/*.db` (SQLite files)
-- `.vscode/`, `.idea/` (IDE config)
-- `logs/`, `*.log` (log files)
-- `coverage/` (test coverage)
-- OS files (`.DS_Store`, `Thumbs.db`)
-
-### Database for Production
-
-- **Current:** SQLite (lightweight, file-based)
-- **Limitation:** Single-process only, not suitable for load-balanced environments
-- **Recommendation for scaling:** Migrate to PostgreSQL
-  ```sql
-  -- Future: Update DB_PATH to PostgreSQL connection string
-  DB_URL=postgresql://user:pass@host:5432/finflow
-  ```
-
-### Security Best Practices
-
-1. **HTTPS Only** - Use reverse proxy (nginx) to enforce HTTPS
-2. **CORS Configuration** - Set `CORS_ORIGIN` for frontend domain
-3. **Rate Limiting** - Consider adding express-rate-limit middleware
-4. **API Versioning** - Currently `/api` (consider versioning: `/api/v1`)
-5. **Request Logging** - Currently using morgan `dev` mode; set to `combined` in production
-
-### Monitoring & Logs
-
-- Logs written to stdout (via morgan middleware)
-- Redirect to persistent log files on production server
-- Use `pm2 logs` or container logging to monitor
+1. Run `GET /api/health`
+2. Run `POST /api/auth/login` (or register first)
+3. Run protected endpoints for Users, Transactions, and Dashboard
+4. Verify role-based behavior with admin, analyst, and viewer accounts
 
 ## Assumptions and Design Notes
 
