@@ -1,0 +1,32 @@
+const ROLES = {
+  VIEWER: "viewer",
+  ANALYST: "analyst",
+  ADMIN: "admin",
+};
+
+const USER_STATUS = {
+  ACTIVE: "active",
+  INACTIVE: "inactive",
+};
+
+const TRANSACTION_TYPES = {
+  INCOME: "income",
+  EXPENSE: "expense",
+};
+
+const ERROR_CODES = {
+  VALIDATION_ERROR: "VALIDATION_ERROR",
+  UNAUTHORIZED: "UNAUTHORIZED",
+  FORBIDDEN: "FORBIDDEN",
+  NOT_FOUND: "NOT_FOUND",
+  CONFLICT: "CONFLICT",
+  INTERNAL_ERROR: "INTERNAL_ERROR",
+  BAD_REQUEST: "BAD_REQUEST",
+};
+
+module.exports = {
+  ROLES,
+  USER_STATUS,
+  TRANSACTION_TYPES,
+  ERROR_CODES,
+};

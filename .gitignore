@@ -1,0 +1,66 @@
+# Dependencies
+node_modules/
+package-lock.json
+
+# Environment Variables (Secrets)
+.env
+.env.local
+.env.*.local
+.env.production
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*.swn
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+
+# Runtime Data
+*.pid
+*.seed
+*.tmp
+.npm
+.yarn
+
+# Test Coverage
+coverage/
+.nyc_output/
+
+# Build & Temp Files
+dist/
+build/
+tmp/
+temp/
+.cache/
+
+# Database Files (SQLite)
+database/*.db
+database/*.db-*
+database/*.db-wal
+database/*.db-shm
+
+# OS Files
+.DS_Store
+Thumbs.db
+.trashes
+.Spotlight-V100
+.AppleDouble
+
+# Editor Backups
+*.bak
+*~
+.#*
+
+# Node Version
+.nvmrc
+.node-version
